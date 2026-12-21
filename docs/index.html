@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KloudNest: your Telegram account as a Windows drive</title>
+<meta name="description" content="KloudNest turns your own Telegram account into a drive letter in File Explorer. Free for Windows 10 and 11, by Datarayx Insight.">
+<meta property="og:title" content="KloudNest: your Telegram account as a Windows drive">
+<meta property="og:description" content="Save files to drive T: and they're kept in a private channel in your own Telegram account. Free for Windows 10 and 11.">
+<meta property="og:image" content="https://datarayx.github.io/kloudnest-releases/img/details.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0E1116;
+    --ink-2: #161B23;
+    --ink-3: #222A35;
+    --ray: #FF5A1F;
+    --paper: #F4F5F7;
+    --slate: #5B6470;
+    --mist: #A7AFBA;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: Sora, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ray); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Dark top: the app itself is dark, so the page opens inside its world. */
+  .top { background: var(--ink); color: #fff; overflow: hidden; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand b { font-weight: 800; letter-spacing: .02em; font-size: 17px; }
+  .brand small { display: block; font-size: 11px; color: var(--ray); font-weight: 600; letter-spacing: .04em; }
+  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; font-size: 14px; color: var(--mist); }
+  nav ul a { text-decoration: none; }
+  nav ul a:hover { color: #fff; }
+
+  .hero { padding: 56px 0 0; display: grid; grid-template-columns: 1fr; gap: 40px; }
+  .drive {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 14px; color: var(--mist); margin-bottom: 22px;
+  }
+  .drive span {
+    display: inline-grid; place-items: center; width: 34px; height: 34px;
+    background: var(--ray); color: #fff; font-weight: 800; border-radius: 8px; font-size: 16px;
+  }
+  h1 {
+    font-size: clamp(40px, 6.4vw, 76px); line-height: 1.02; letter-spacing: -0.035em;
+    font-weight: 800; margin: 0; max-width: 15ch;
+  }
+  .lede { font-size: clamp(17px, 2vw, 20px); color: #C9CED6; max-width: 56ch; margin: 24px 0 34px; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--ray); color: #fff; text-decoration: none; font-weight: 700;
+    padding: 16px 26px; border-radius: 12px; font-size: 17px; border: 0; cursor: pointer;
+    transition: background .15s ease;
+  }
+  .btn:hover { background: #E84A12; }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { font-size: 14px; color: var(--mist); }
+  .meta a { color: #fff; }
+
+  .shot { margin: 56px 0 -1px; position: relative; }
+  .shot img {
+    display: block; width: 100%; height: auto;
+    border-radius: 16px 16px 0 0; border: 1px solid var(--ink-3); border-bottom: 0;
+    box-shadow: 0 -30px 80px -20px rgba(255, 90, 31, .28);
+  }
+
+  section { padding: 96px 0; }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -0.025em; line-height: 1.12; margin: 0 0 16px; font-weight: 800; }
+  .intro { color: var(--slate); font-size: 18px; max-width: 60ch; margin: 0 0 48px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 48px; }
+  .feature h3 { font-size: 18px; margin: 0 0 8px; font-weight: 700; }
+  .feature p { margin: 0; color: var(--slate); font-size: 15.5px; }
+  .feature svg { width: 28px; height: 28px; color: var(--ray); margin-bottom: 14px; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .split img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px -24px rgba(14, 17, 22, .45); }
+
+  .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
+  .steps li::before {
+    content: counter(step); display: grid; place-items: center;
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 2px solid var(--ray); color: var(--ray); font-weight: 800;
+  }
+  .steps h3 { margin: 6px 0 4px; font-size: 18px; }
+  .steps p { margin: 0; color: var(--slate); font-size: 15.5px; }
+  .steps code { font-size: 14px; background: #E6E8EC; padding: 1px 6px; border-radius: 5px; }
+
+  .dark { background: var(--ink); color: #fff; }
+  .dark .intro { color: var(--mist); }
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 36px 56px; }
+  .faq h3 { font-size: 17px; margin: 0 0 6px; }
+  .faq p { margin: 0; color: var(--mist); font-size: 15.5px; }
+
+  .final { text-align: center; }
+  .final h2 { margin-bottom: 26px; }
+  .final .meta { color: var(--slate); margin-top: 16px; }
+  .final .meta a { color: var(--ink); }
+
+  footer { border-top: 1px solid #DDE0E5; padding: 28px 0; font-size: 14px; color: var(--slate); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .features, .split, .faq { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#">
+        <img src="img/icon.png" alt="">
+        <span><b>KLOUDNEST</b><small>BY DATARAYX INSIGHT</small></span>
+      </a>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#setup">Set up</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div>
+        <p class="drive"><span>T:</span> A new drive in File Explorer</p>
+        <h1>Your Telegram account, as a Windows drive.</h1>
+        <p class="lede">KloudNest adds a drive letter to your PC. Anything you save there is kept in a private channel in your own Telegram account, so you can reach it from every computer you sign in on.</p>
+        <div class="cta">
+          <a class="btn" id="download" href="https://github.com/datarayx/kloudnest-releases/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+            Download for Windows
+          </a>
+          <span class="meta" id="version">Free · Windows 10 and 11 (64-bit)</span>
+        </div>
+      </div>
+    </div>
+
+    <figure class="shot">
+      <img src="img/details.png" width="1400" height="900" alt="The KloudNest window listing documents from every folder, with a details panel showing a preview of a Word letter.">
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section id="features">
+    <div class="wrap">
+      <h2>Works like any other drive</h2>
+      <p class="intro">Drag files onto T:, open them from Word or VLC, save straight into it. KloudNest does the Telegram side for you.</p>
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/><circle cx="17" cy="14" r="1"/></svg>
+          <h3>A real drive letter</h3>
+          <p>Your files appear in File Explorer, and every app can open and save them like files on a USB stick.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>
+          <h3>Stays in your account</h3>
+          <p>Files go to a private channel that only you can see. There's no KloudNest server in between, and nothing to pay us.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <h3>Optional encryption</h3>
+          <p>Turn it on and files are locked on your PC before they leave it, with a recovery key you keep.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+          <h3>Same files on every PC</h3>
+          <p>Install KloudNest on another computer, sign in, and the same folders appear. Changes sync both ways.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <h3>Play without downloading</h3>
+          <p>Watch videos with subtitles, play music folders with their covers, and flick through photos right in the app.</p>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <h3>Find anything</h3>
+          <p>Search every folder, star what matters, and list all your videos, music, photos or documents in one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="setup" style="background:#fff">
+    <div class="wrap split">
+      <div>
+        <h2>Set up in about five minutes</h2>
+        <p class="intro" style="margin-bottom:36px">You need a Telegram account and the Telegram app on your phone to receive the sign-in code.</p>
+        <ol class="steps">
+          <li><div><h3>Install KloudNest</h3><p>Run the installer. KloudNest isn't code-signed yet, so Windows may show a blue warning: choose <b>More info</b>, then <b>Run anyway</b>.</p></div></li>
+          <li><div><h3>Get your own API keys</h3><p>Sign in at <a href="https://my.telegram.org">my.telegram.org</a>, open <b>API development tools</b> and create an app. Paste its <code>api_id</code> and <code>api_hash</code> into KloudNest. They're stored encrypted on your PC.</p></div></li>
+          <li><div><h3>Sign in to Telegram</h3><p>Enter your phone number and the code Telegram sends you, plus your password if you use two-step verification.</p></div></li>
+          <li><div><h3>Open drive T:</h3><p>KloudNest makes its private channel and connects the drive. Start saving files.</p></div></li>
+        </ol>
+      </div>
+      <img src="img/video-player.png" width="1280" height="860" loading="lazy" alt="A video playing inside KloudNest with subtitles.">
+    </div>
+  </section>
+
+  <section id="questions" class="dark">
+    <div class="wrap">
+      <h2>Questions</h2>
+      <p class="intro">The short answers to what people ask first.</p>
+      <div class="faq">
+        <div><h3>Is it free?</h3><p>Yes. KloudNest is free, and it uses storage in your own Telegram account.</p></div>
+        <div><h3>How much can I store?</h3><p>Telegram doesn't set a total limit on what you keep in your channels. Big files are split into pieces automatically.</p></div>
+        <div><h3>Can anyone else see my files?</h3><p>The channel is private to your account. Turn on encryption if you want files locked even inside Telegram.</p></div>
+        <div><h3>Does it update itself?</h3><p>Yes. KloudNest checks for new versions and installs them when you choose.</p></div>
+        <div><h3>What does it need?</h3><p>Windows 10 or 11, 64-bit. The installer includes everything the drive needs.</p></div>
+        <div><h3>Mac or Linux?</h3><p>Windows only for now. A Linux version is planned.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Put your Telegram storage to work.</h2>
+      <a class="btn" href="https://github.com/datarayx/kloudnest-releases/releases/latest" data-download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
+        Download for Windows
+      </a>
+      <p class="meta"><a href="https://github.com/datarayx/kloudnest-releases/releases">All versions and release notes</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Datarayx Insight. KloudNest is not affiliated with Telegram.</span>
+    <a href="https://github.com/datarayx/kloudnest-releases">GitHub</a>
+  </div>
+</footer>
+
+<script>
+  // Point the download buttons straight at the newest installer. If GitHub can't be
+  // reached, they keep linking to the latest release page.
+  fetch('https://api.github.com/repos/datarayx/kloudnest-releases/releases/latest')
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then((rel) => {
+      const exe = (rel.assets || []).find((a) => /^KloudNest-Setup-.*\.exe$/.test(a.name))
+      if (!exe) return
+      document.querySelectorAll('#download, [data-download]').forEach((a) => { a.href = exe.browser_download_url })
+      const mb = Math.round(exe.size / 1048576)
+      document.getElementById('version').innerHTML =
+        'Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + mb + ' MB · Windows 10 and 11 · <a href="' + rel.html_url + '">What\u2019s new</a>'
+    })
+    .catch(() => {})
+</script>
+</body>
+</html>
