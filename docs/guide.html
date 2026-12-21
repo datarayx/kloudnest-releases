@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KloudNest user guide</title>
+<meta name="description" content="How to set up and use KloudNest, and what its limits are before you trust it with your files.">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --ink: #0E1116;
+    --ink-2: #161B23;
+    --ink-3: #222A35;
+    --ray: #FF5A1F;
+    --paper: #F4F5F7;
+    --slate: #5B6470;
+    --mist: #A7AFBA;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: Sora, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--ray); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Dark top: the app itself is dark, so the page opens inside its world. */
+  .top { background: var(--ink); color: #fff; overflow: hidden; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand b { font-weight: 800; letter-spacing: .02em; font-size: 17px; }
+  .brand small { display: block; font-size: 11px; color: var(--ray); font-weight: 600; letter-spacing: .04em; }
+  nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; font-size: 14px; color: var(--mist); }
+  nav ul a { text-decoration: none; }
+  nav ul a:hover { color: #fff; }
+
+  footer { border-top: 1px solid #DDE0E5; padding: 28px 0; font-size: 14px; color: var(--slate); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .features, .split, .faq { grid-template-columns: 1fr; }
+    section { padding: 72px 0; }
+  }
+  .page-head { padding: 40px 0 64px; }
+  .page-head h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 800; margin: 0; }
+  .page-head .lede { font-size: 18px; color: #C9CED6; max-width: 60ch; margin: 18px 0 0; }
+  nav ul a[aria-current="page"] { color: #fff; }
+  .guide { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 56px; padding-top: 64px; padding-bottom: 96px; }
+  .toc { position: sticky; top: 24px; align-self: start; font-size: 14px; }
+  .toc p { margin: 0 0 10px; font-weight: 700; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .toc a { color: var(--slate); text-decoration: none; }
+  .toc a:hover { color: var(--ink); }
+  article { max-width: 72ch; }
+  article h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.15; font-weight: 800; margin: 56px 0 14px; scroll-margin-top: 24px; }
+  article h2:first-child { margin-top: 0; }
+  article h3 { font-size: 20px; margin: 36px 0 8px; scroll-margin-top: 24px; }
+  article p, article li { font-size: 16.5px; color: #2B323C; }
+  article li { margin: 6px 0; }
+  article code { font-size: 14px; background: #E6E8EC; padding: 1px 6px; border-radius: 5px; }
+  article a { text-decoration-color: var(--ray); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  #limitations { padding-top: 32px; border-top: 3px solid var(--ray); }
+  .table { overflow-x: auto; margin: 18px 0; }
+  table { border-collapse: collapse; font-size: 15px; min-width: 420px; }
+  th, td { text-align: left; padding: 10px 18px 10px 0; border-bottom: 1px solid #DDE0E5; }
+  th { font-weight: 700; }
+  @media (max-width: 860px) {
+    .guide { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .toc { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="./">
+        <img src="img/icon.png" alt="">
+        <span><b>KLOUDNEST</b><small>BY DATARAYX INSIGHT</small></span>
+      </a>
+      <ul>
+        <li><a href="./#features">Features</a></li>
+        <li><a href="./#setup">Set up</a></li>
+        <li><a href="./#questions">Questions</a></li>
+        <li><a href="guide.html" aria-current="page">User guide</a></li>
+      </ul>
+    </nav>
+    <div class="page-head">
+      <h1>User guide</h1>
+      <p class="lede">How to set up KloudNest, use it day to day, and what it can't do. Read the limitations before you trust it with anything that matters.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap guide">
+    <aside class="toc" aria-label="On this page">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#everyday-use">Everyday use</a></li>
+        <li><a href="#settings-worth-knowing">Settings worth knowing</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+        <li><a href="#getting-help">Getting help</a></li>
+      </ol>
+    </aside>
+    <article>
+<p>KloudNest puts your own Telegram account in File Explorer as a drive letter (for example <code>T:</code>). Your files go to a private Telegram channel called "KloudNest" that only you can see. Nothing passes through any server other than Telegram's.</p>
+<p>KloudNest is made by Datarayx Insight. It is not made by Telegram or affiliated with it, and Telegram's terms of service apply to what you store.</p>
+<h2 id="getting-started">Getting started</h2>
+<ol><li><strong>Install.</strong> Download <code>KloudNest-Setup.exe</code> from the website and run it. The drive needs WinFsp, a free Windows file system driver; KloudNest tells you if it is missing and where to get it.</li><li><strong>Connect your API keys.</strong> Sign in at <a href="https://my.telegram.org">my.telegram.org</a> with your phone number, open <em>API development tools</em> and create an app (any name, platform Desktop). Copy the <code>api_id</code> and <code>api_hash</code> into KloudNest. They are stored encrypted on your PC only. Never use keys someone else gave you: Telegram can block keys that are shared or published.</li><li><strong>Sign in to Telegram.</strong> Scan the QR code with the Telegram app on your phone, or use your phone number and the code Telegram sends you. If your account has two-step verification, KloudNest asks for that password too.</li><li><strong>Use the drive.</strong> KloudNest finds or creates your private channel and mounts the drive. Copy files to it like any other drive, or use the Files page in the app.</li></ol>
+<h2 id="everyday-use">Everyday use</h2>
+<ul><li><strong>Files page.</strong> Upload, make folders, rename, move, copy, delete, search every folder by name, and sort or switch between list, thumbnail and icon views. Starred, Recent and the type filters (videos, audio, images, documents) gather files from every folder.</li><li><strong>Opening files.</strong> Double-click a file. Photos, videos and songs open inside KloudNest; other files open in their usual Windows program. The Details pane previews many documents without opening them. Videos KloudNest can't play can open in VLC if you have it.</li><li><strong>Transfers.</strong> Uploads and downloads show under Transfers. An upload that stops (for example when your connection drops) keeps what was already sent and carries on from there.</li><li><strong>Recently deleted.</strong> Deleted files stay in Telegram for 30 days, on every PC, and you can restore them. After 30 days they are removed for good. "Delete forever" removes them straight away.</li><li><strong>Sharing.</strong> Share sends a copy of a file to one of your Telegram chats. Encrypted files are sent as a normal copy the other person can open. Files over 2 GB can't be shared.</li><li><strong>Folder backup.</strong> On the Backup page, choose up to 20 folders on your PC. They are kept in <code>/Backup</code> in your vault. New and changed files upload by themselves, and a file already in your vault isn't uploaded twice. A file you delete on your PC moves to <code>/Archived</code> in your vault instead of being deleted there.</li><li><strong>Several PCs.</strong> Sign in with the same Telegram account on each PC. They share the same vault and keep their file lists in sync.</li></ul>
+<h2 id="settings-worth-knowing">Settings worth knowing</h2>
+<ul><li><strong>Encryption (optional).</strong> Files are encrypted on your PC before upload (AES-256), so Telegram only stores scrambled bytes. When you set it up you get a <strong>recovery key</strong>. Keep it somewhere safe: if you forget your encryption password, it is the only way back to your encrypted files. Nobody, including Datarayx Insight, can reset the password for you.</li><li><strong>App lock.</strong> Asks for the encryption password whenever KloudNest opens.</li><li><strong>Speed limits.</strong> Cap upload and download speed so KloudNest doesn't use your whole connection.</li><li><strong>Disk cache.</strong> Keeps files you open, and drive writes, on your PC for a while so they open faster and programs that edit files in place (Office, editors) work smoothly.</li><li><strong>Proxy.</strong> If Telegram is blocked on your network, connect through a SOCKS5 or MTProto proxy (Settings &gt; Proxy, or "Proxy settings" on the "Can't reach Telegram" screen). You can paste a <code>tg://proxy</code> or <code>t.me/socks</code> link to fill in the fields. The proxy covers all of KloudNest's Telegram traffic, including the drive. Update checks go straight to GitHub, not through it.</li><li><strong>Language.</strong> Settings &gt; Appearance &gt; Language: English, Français or Português, or the same as Windows. The window reloads in the new language.</li><li><strong>Start with Windows.</strong> Opens KloudNest in the tray when you sign in, so the drive is ready.</li></ul>
+<p>Closing the window keeps KloudNest running in the tray, with the drive connected. Quit from the tray icon to disconnect the drive.</p>
+<h2 id="limitations">Limitations</h2>
+<p>Read this before you trust KloudNest with anything that matters.</p>
+<h3 id="deleting-the-channel-loses-everything">Deleting the channel loses everything</h3>
+<p>All your files live as messages in the private "KloudNest" channel in your Telegram account. If that channel is deleted, from any Telegram app on any device, every file in it is gone, on every PC, and neither KloudNest nor Datarayx Insight can bring it back. The same goes for deleting your Telegram account, or Telegram removing it (for example after a long period without use, or for breaking its terms). Don't delete, clear or leave the channel, and don't post other messages in it.</p>
+<h3 id="it-isn-t-a-backup-on-its-own">It isn't a backup on its own</h3>
+<p>KloudNest is one copy of your files in one place, run by a company you don't control. A real backup means at least two copies in different places. Keep important files on your PC or another drive as well, and treat KloudNest as one of your copies, not the only one. Recently deleted gives you 30 days to undo a mistake, and nothing after that. If you use encryption and lose both the password and the recovery key, your encrypted files cannot be read by anyone.</p>
+<h3 id="what-upload-speeds-to-expect">What upload speeds to expect</h3>
+<p>Uploads run at your internet connection's upload speed at best, and often slower: Telegram decides how fast it accepts data and can ask KloudNest to wait for a while, which KloudNest does by itself. Telegram publishes no speed figures. Home connections usually upload far slower than they download, so check your upload speed, not your download speed. Some rough sums:</p>
+<div class="table"><table><thead><tr><th>Upload speed</th><th>1 GB takes about</th><th>100 GB takes about</th></tr></thead><tbody><tr><td>10 Mbit/s</td><td>15 minutes</td><td>1 day</td></tr><tr><td>50 Mbit/s</td><td>3 minutes</td><td>4.5 hours</td></tr><tr><td>100 Mbit/s</td><td>1.5 minutes</td><td>2 hours</td></tr></tbody></table></div>
+<p>A first backup of a large folder can take days. Downloads and files opened on the drive depend on Telegram's speed for your account; Telegram says Premium accounts have no download speed limits on its side. Large files are stored in pieces of up to 1.9 GB, so there's no size limit for one file, but very large files take long to upload.</p>
+<h3 id="what-not-to-store-on-it">What not to store on it</h3>
+<ul><li><strong>Your only copy of anything irreplaceable</strong>, such as family photos or business records, unless it also lives somewhere else (see above).</li><li><strong>Files a program keeps open and writes to all the time</strong>, such as databases, virtual machine disks, email data files (<code>.pst</code>, <code>.ost</code>) or game saves. The drive works over the internet, so this is slow and can leave such files damaged. Copy them in when they are closed instead.</li><li><strong>Synced folders of other services</strong>, such as OneDrive, Dropbox or Google Drive folders, and program or Windows folders. Choose plain folders of your own files.</li><li><strong>Anything that breaks Telegram's terms of service</strong>, or that you aren't allowed to share or store.</li><li><strong>Very sensitive files without encryption.</strong> Without encryption, Telegram can technically read what you store, as with anything in a Telegram cloud chat. Turn on encryption for sensitive files.</li></ul>
+<h2 id="getting-help">Getting help</h2>
+<p>When something goes wrong, KloudNest says what happened and what to try. For support, use Settings &gt; Copy diagnostics and paste it into your message. Codes, passwords, keys, your phone number and user names are removed from it, so check it before sending.</p>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Datarayx Insight. KloudNest is not affiliated with Telegram.</span>
+    <a href="https://github.com/datarayx/kloudnest-releases">GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
