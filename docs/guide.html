@@ -6,10 +6,14 @@
 <title>KloudNest user guide</title>
 <meta name="description" content="How to set up and use KloudNest, and what its limits are before you trust it with your files.">
 <link rel="icon" type="image/png" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: Sora;
+    src: url(fonts/sora-latin.woff2) format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+  }
 
   :root {
     --ink: #0E1116;
@@ -89,7 +93,7 @@
   <div class="wrap">
     <nav aria-label="Main">
       <a class="brand" href="./">
-        <img src="img/icon.png" alt="">
+        <img src="img/icon.png" width="36" height="36" alt="">
         <span><b>KLOUDNEST</b><small>BY DATARAYX INSIGHT</small></span>
       </a>
       <ul>
