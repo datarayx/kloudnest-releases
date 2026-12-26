@@ -22,6 +22,8 @@
     --paper: #F4F5F7;
     --slate: #5B6470;
     --mist: #A7AFBA;
+    --ease: cubic-bezier(.2, .8, .3, 1);
+    --spring: cubic-bezier(.3, 1.6, .5, 1); /* the same curve with a little overshoot, for letting go */
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -68,16 +70,62 @@
     display: inline-flex; align-items: center; gap: 10px;
     background: var(--ray); color: #fff; text-decoration: none; font-weight: 700;
     padding: 16px 26px; border-radius: 12px; font-size: 17px; border: 0; cursor: pointer;
-    transition: background .15s ease;
+    transition: background .15s var(--ease), transform .15s var(--spring);
   }
   .btn:hover { background: #E84A12; }
+  .btn:active, .btn.pressed { background: #CF3F0B; transform: scale(.97); transition-duration: .06s; }
+  .btn:focus-visible { border-radius: 12px; }
   .btn svg { width: 20px; height: 20px; }
   .meta { font-size: 14px; color: var(--mist); }
   .meta a { color: #fff; }
+  .hero .meta { min-width: 19em; }
+  .hero .meta > span { display: flex; align-items: center; gap: .4em; height: 1.6em; white-space: nowrap; }
+
+  /* Placeholders: a grey shape in the final size, with a soft shine, until the real content is there. */
+  .loading { position: relative; overflow: hidden; background: var(--ink-3); }
+  .loading::before {
+    content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .09), transparent);
+    animation: shine 1.6s var(--ease) infinite;
+  }
+  .split .loading { background: #E2E5EA; }
+  .split .loading::before { background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .7), transparent); }
+  #release.loading { width: 11.5em; height: 1em; border-radius: 5px; }
+  @keyframes shine { to { transform: translateX(100%); } }
+  .frame { display: block; overflow: hidden; }
+  .frame img { display: block; position: relative; width: 100%; height: auto; }
+
+  /* Sections rise in once. The script only hides sections that start below the screen. */
+  .reveal { transition: opacity .3s var(--ease), transform .3s var(--ease); }
+  .reveal.below { opacity: 0; transform: translateY(16px); }
+
+  /* Download bar, shown between the first and the last download button. */
+  .bar {
+    position: fixed; z-index: 10; inset: auto 0 0; visibility: hidden; opacity: 0; transform: translateY(100%);
+    background: var(--ink); color: #fff; border-top: 1px solid var(--ink-3);
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: transform .25s var(--ease), opacity .25s var(--ease), visibility 0s .25s;
+  }
+  .bar.shown { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+  .bar p { margin: 0; font-size: 14px; line-height: 1.35; color: var(--mist); }
+  .bar b { color: #fff; }
+  .bar .btn { padding: 11px 20px; font-size: 15px; line-height: 22px; white-space: nowrap; }
+  /* Keeps links reached with the Tab key above the bar. */
+  html { scroll-padding-bottom: 80px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .btn:active, .btn.pressed, .reveal.below, .bar { transform: none; }
+    .reveal.below { opacity: 1; }
+    .loading::before { animation: none; }
+  }
+  @media print {
+    .bar { display: none; }
+    .reveal.below { opacity: 1; transform: none; }
+  }
 
   .shot { margin: 56px 0 -1px; position: relative; }
-  .shot img {
-    display: block; width: 100%; height: auto;
+  .shot .frame {
     border-radius: 16px 16px 0 0; border: 1px solid var(--ink-3); border-bottom: 0;
     box-shadow: 0 -30px 80px -20px rgba(255, 90, 31, .28);
   }
@@ -92,7 +140,7 @@
   .feature svg { width: 28px; height: 28px; color: var(--ray); margin-bottom: 14px; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .split img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 24px 60px -24px rgba(14, 17, 22, .45); }
+  .split .frame { border-radius: 14px; box-shadow: 0 24px 60px -24px rgba(14, 17, 22, .45); }
 
   .steps { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 28px; }
   .steps li { counter-increment: step; display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
@@ -153,13 +201,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16"/></svg>
             Download for Windows
           </a>
-          <span class="meta" id="version">Free · Windows 10 and 11 (64-bit)</span>
+          <div class="meta">
+            <span>Free · Windows 10 and 11 (64-bit)</span>
+            <span><a id="whats-new" href="https://github.com/datarayx/kloudnest-releases/releases/latest">What's new</a> <span id="release"></span></span>
+          </div>
         </div>
       </div>
     </div>
 
     <figure class="shot">
-      <img src="img/details.png" width="1400" height="900" alt="The KloudNest window listing documents from every folder, with a details panel showing a preview of a Word letter.">
+      <span class="frame"><img src="img/details.png" width="1400" height="900" alt="The KloudNest window listing documents from every folder, with a details panel showing a preview of a Word letter."></span>
     </figure>
   </div>
 </header>
@@ -216,7 +267,7 @@
           <li><div><h3>Open drive T:</h3><p>KloudNest makes its private channel and connects the drive. Start saving files.</p></div></li>
         </ol>
       </div>
-      <img src="img/video-player.png" width="1280" height="860" loading="lazy" alt="A video playing inside KloudNest with subtitles.">
+      <span class="frame"><img src="img/video-player.png" width="1280" height="860" loading="lazy" alt="A video playing inside KloudNest with subtitles."></span>
     </div>
   </section>
 
@@ -236,6 +287,13 @@
       </div>
     </div>
   </section>
+
+  <div class="bar" role="region" aria-label="Download KloudNest">
+    <div class="wrap">
+      <p><b>Free</b> for Windows 10 and 11</p>
+      <a class="btn" href="https://github.com/datarayx/kloudnest-releases/releases/latest" data-download aria-label="Download for Windows">Download</a>
+    </div>
+  </div>
 
   <section class="final">
     <div class="wrap">
@@ -257,19 +315,78 @@
 </footer>
 
 <script>
+  // The page works without any of this: the links are real, and nothing starts hidden.
+  const $ = (q) => document.querySelector(q)
+  const all = (q) => [...document.querySelectorAll(q)]
+
+  // Screenshots: show a placeholder while they load.
+  all('.frame img').forEach((img) => {
+    if (img.complete) return
+    const done = () => img.parentElement.classList.remove('loading')
+    img.addEventListener('load', done)
+    img.addEventListener('error', done)
+    img.parentElement.classList.add('loading')
+  })
+
   // Point the download buttons straight at the newest installer. If GitHub can't be
   // reached, they keep linking to the latest release page.
-  fetch('https://api.github.com/repos/datarayx/kloudnest-releases/releases/latest')
+  const release = $('#release')
+  release.classList.add('loading')
+  const stop = new AbortController()
+  const timer = setTimeout(() => stop.abort(), 8000)
+  fetch('https://api.github.com/repos/datarayx/kloudnest-releases/releases/latest', { signal: stop.signal })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then((rel) => {
       const exe = (rel.assets || []).find((a) => /^KloudNest-Setup-.*\.exe$/.test(a.name))
       if (!exe) return
-      document.querySelectorAll('#download, [data-download]').forEach((a) => { a.href = exe.browser_download_url })
-      const mb = Math.round(exe.size / 1048576)
-      document.getElementById('version').innerHTML =
-        'Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + mb + ' MB · Windows 10 and 11 · <a href="' + rel.html_url + '">What\u2019s new</a>'
+      all('#download, [data-download]').forEach((a) => { a.href = exe.browser_download_url })
+      $('#whats-new').href = rel.html_url
+      release.textContent = '· Version ' + rel.tag_name.replace(/^v/, '') + ' · ' + Math.round(exe.size / 1048576) + ' MB'
     })
     .catch(() => {})
+    .finally(() => { clearTimeout(timer); release.classList.remove('loading') })
+
+  // Buttons: links have no pressed state for the Enter key, and Safari on iPhone needs a touch listener.
+  document.addEventListener('touchstart', () => {}, { passive: true })
+  all('.btn').forEach((b) => {
+    b.addEventListener('keydown', (e) => { if (e.key === 'Enter') b.classList.add('pressed') })
+    for (const end of ['keyup', 'blur']) b.addEventListener(end, () => b.classList.remove('pressed'))
+  })
+
+  if ('IntersectionObserver' in window) {
+    // Sections: reveal each one once, the first time it comes into view.
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return
+      e.target.classList.remove('below')
+      seen.unobserve(e.target)
+    }), { rootMargin: '0px 0px -8% 0px' })
+    all('main section > .wrap').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return
+      el.classList.add('reveal', 'below')
+      seen.observe(el)
+    })
+
+    // Download bar: show it once the first button has scrolled away, until the last section or footer.
+    const bar = $('.bar')
+    const first = $('#download')
+    const ends = all('.final, footer')
+    const inView = new Set([first])
+    let past = false
+    const update = () => {
+      const ended = ends.some((el) => inView.has(el))
+      // Stay put while someone is on its button with the keyboard, so their place isn't lost.
+      bar.classList.toggle('shown', past && (!ended || !!bar.querySelector(':focus-visible')))
+    }
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        inView[e.isIntersecting ? 'add' : 'delete'](e.target)
+        if (e.target === first) past = !e.isIntersecting && e.boundingClientRect.top < 0
+      })
+      update()
+    })
+    ;[first, ...ends].forEach((el) => watch.observe(el))
+    bar.addEventListener('focusout', () => setTimeout(update))
+  }
 </script>
 </body>
 </html>
