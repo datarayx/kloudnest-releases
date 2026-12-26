@@ -10,10 +10,14 @@
 <meta property="og:image" content="https://datarayx.github.io/kloudnest-releases/img/details.png">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face {
+    font-family: Sora;
+    src: url(fonts/sora-latin.woff2) format("woff2");
+    font-weight: 400 800;
+    font-display: swap;
+  }
   :root {
     --ink: #0E1116;
     --ink-2: #161B23;
@@ -180,7 +184,7 @@
   <div class="wrap">
     <nav aria-label="Main">
       <a class="brand" href="#">
-        <img src="img/icon.png" alt="">
+        <img src="img/icon.png" width="36" height="36" alt="">
         <span><b>KLOUDNEST</b><small>BY DATARAYX INSIGHT</small></span>
       </a>
       <ul>
@@ -210,7 +214,10 @@
     </div>
 
     <figure class="shot">
-      <span class="frame"><img src="img/details.png" width="1400" height="900" alt="The KloudNest window listing documents from every folder, with a details panel showing a preview of a Word letter."></span>
+      <span class="frame"><picture>
+        <source type="image/avif" srcset="img/details-800.avif 800w, img/details-1400.avif 1400w" sizes="(min-width: 1120px) 1070px, calc(100vw - 50px)">
+        <img src="img/details-1400.webp" srcset="img/details-800.webp 800w, img/details-1400.webp 1400w" sizes="(min-width: 1120px) 1070px, calc(100vw - 50px)" fetchpriority="high" width="1400" height="900" alt="The KloudNest window listing documents from every folder, with a details panel showing a preview of a Word letter.">
+      </picture></span>
     </figure>
   </div>
 </header>
@@ -267,7 +274,10 @@
           <li><div><h3>Open drive T:</h3><p>KloudNest makes its private channel and connects the drive. Start saving files.</p></div></li>
         </ol>
       </div>
-      <span class="frame"><img src="img/video-player.png" width="1280" height="860" loading="lazy" alt="A video playing inside KloudNest with subtitles."></span>
+      <span class="frame"><picture>
+        <source type="image/avif" srcset="img/video-player-800.avif 800w, img/video-player-1280.avif 1280w" sizes="(min-width: 1120px) 508px, (min-width: 861px) 45vw, calc(100vw - 48px)">
+        <img src="img/video-player-1280.webp" srcset="img/video-player-800.webp 800w, img/video-player-1280.webp 1280w" sizes="(min-width: 1120px) 508px, (min-width: 861px) 45vw, calc(100vw - 48px)" width="1280" height="860" loading="lazy" alt="A video playing inside KloudNest with subtitles.">
+      </picture></span>
     </div>
   </section>
 
