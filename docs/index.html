@@ -168,12 +168,12 @@
   <section id="features">
     <div class="wrap">
       <h2>Works like any other drive</h2>
-      <p class="intro">Drag files onto T:, open them from Word or VLC, save straight into it. KloudNest does the Telegram side for you.</p>
+      <p class="intro">Drag files onto T: and open them from Word or VLC. KloudNest does the Telegram side for you.</p>
       <div class="features">
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14h4"/><circle cx="17" cy="14" r="1"/></svg>
           <h3>A real drive letter</h3>
-          <p>Your files appear in File Explorer, and every app can open and save them like files on a USB stick.</p>
+          <p>Your files appear in File Explorer, ready to open from any app. Word and other editors need one setting turned on before they can save to it.</p>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>
@@ -210,7 +210,7 @@
         <h2>Set up in about five minutes</h2>
         <p class="intro" style="margin-bottom:36px">You need a Telegram account and the Telegram app on your phone to receive the sign-in code.</p>
         <ol class="steps">
-          <li><div><h3>Install KloudNest</h3><p>Run the installer. KloudNest isn't code-signed yet, so Windows may show a blue warning: choose <b>More info</b>, then <b>Run anyway</b>.</p></div></li>
+          <li><div><h3>Install KloudNest</h3><p>Run the installer. KloudNest isn't code-signed yet, so Windows may show a blue warning: choose <b>More info</b>, then <b>Run anyway</b>. The drive also needs <a href="https://winfsp.dev/rel/">WinFsp</a>, a free Windows driver. If your PC doesn't have it, the installer offers to open its download page.</p></div></li>
           <li><div><h3>Get your own API keys</h3><p>Sign in at <a href="https://my.telegram.org">my.telegram.org</a>, open <b>API development tools</b> and create an app. Paste its <code>api_id</code> and <code>api_hash</code> into KloudNest. They're stored encrypted on your PC.</p></div></li>
           <li><div><h3>Sign in to Telegram</h3><p>Enter your phone number and the code Telegram sends you, plus your password if you use two-step verification.</p></div></li>
           <li><div><h3>Open drive T:</h3><p>KloudNest makes its private channel and connects the drive. Start saving files.</p></div></li>
@@ -228,8 +228,10 @@
         <div><h3>Is it free?</h3><p>Yes. KloudNest is free, and it uses storage in your own Telegram account.</p></div>
         <div><h3>How much can I store?</h3><p>Telegram doesn't set a total limit on what you keep in your channels. Big files are split into pieces automatically.</p></div>
         <div><h3>Can anyone else see my files?</h3><p>The channel is private to your account. Turn on encryption if you want files locked even inside Telegram.</p></div>
+        <div><h3>What could delete my files?</h3><p>Deleting the "KloudNest" channel in Telegram. Your files live in that channel, so if you delete it, you lose them all.</p></div>
+        <div><h3>Can I save from Word?</h3><p>Yes, once you turn on the disk cache: open Drive, then Drive settings, and tick <b>Use a local disk cache</b>. It keeps a copy on your PC while the file uploads.</p></div>
         <div><h3>Does it update itself?</h3><p>Yes. KloudNest checks for new versions and installs them when you choose.</p></div>
-        <div><h3>What does it need?</h3><p>Windows 10 or 11, 64-bit. The installer includes everything the drive needs.</p></div>
+        <div><h3>What does it need?</h3><p>Windows 10 or 11, 64-bit, and WinFsp, a free Windows driver that shows the drive. The installer tells you if it's missing.</p></div>
         <div><h3>Mac or Linux?</h3><p>Windows only for now. A Linux version is planned.</p></div>
       </div>
     </div>
